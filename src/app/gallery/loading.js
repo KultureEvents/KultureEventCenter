@@ -1,7 +1,9 @@
+import Spinner from "@/components/spinner/Spinner";
+
 const loading = () => {
   return (
-    <div className="flex">
-      <p className="spinner"></p>
+    <div className="flex items-center justify-center">
+      <Spinner />
       <span>Loading...</span>
     </div>
   );

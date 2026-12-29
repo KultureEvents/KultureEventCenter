@@ -1,7 +1,5 @@
-// "use client";
-
 import React from "react";
-import styles from "./page.module.css";
+import { notFound } from "next/navigation";
 
 import CTA from "@/components/cta/CTA";
 import Image from "next/image";
@@ -13,8 +11,8 @@ import { urlForImage } from "@/sanityClient/sanityImageUrl";
 
 export const revalidate = 10; // revalidate at most 10 seconds
 
-export const getSingleVenueData = async (slug) => {
-  const query = `*[_type =='event' && slug.current == "${slug}"]{
+const getSingleVenueData = async (slug) => {
+  const query = `*[_type =='event' && slug.current == $slug]{
     "currentSlug": slug.current,
     _id,
     title,
@@ -29,10 +27,12 @@ export const getSingleVenueData = async (slug) => {
     }
   }[0]`;
 
-  const data = await client.fetch(query);
+  const data = await client.fetch(query, { slug });
+
+  if (!data) return null;
 
   // Extracting URLs from the 'images' array
-  const imageUrls = data.images.map((image) => image.asset.url);
+  const imageUrls = (data.images ?? []).map((image) => image.asset.url);
 
   // Replace the 'images' array with the extracted URLs
   const updatedData = {
@@ -44,67 +44,58 @@ export const getSingleVenueData = async (slug) => {
 };
 
 const SingleEventHall = async ({ params }) => {
-  const data = await getSingleVenueData(params.slug);
+  const { slug } = await params;
+  const data = await getSingleVenueData(slug);
 
-  // const scrollToSection = () => {
-  //   const section = document.getElementById("floorPlan");
-  //   const offsetTop = section.offsetTop;
-  //   window.scrollTo({
-  //     top: offsetTop,
-  //     behavior: "smooth",
-  //   });
-  // };
+  if (!data) notFound();
 
-  const {
-    title,
-    subtitle,
-    floorPlanInfo,
-    floorPlanImage,
-    images,
-    youtubeVideo,
-  } = data;
+  const hallNumber = slug === "kulture-event-hall-I" ? "I" : "II";
+
+  const { title, subtitle, floorPlanInfo, floorPlanImage, images } = data;
   const imageUrl = urlForImage(floorPlanImage).url();
 
   return (
     <>
       <PageBanner
         backgroundImage="/images/single-banner.png"
-        title={`KULTURE EVENT ${
-          params.slug === "kulture-event-hall-I" ? "I" : "II"
-        }`}
+        title={`KULTURE EVENT ${hallNumber}`}
       />
 
-      <section className={`${styles.eventInfo} section`}>
-        <div className={`${styles.eventInfo__container} container`}>
-          <h2 className={styles.title}>{title}</h2>
-          <p className={styles.subtitle}>{subtitle}</p>
-          <p className={styles.floor_plan}>{floorPlanInfo}</p>
+      <section className="section-y">
+        <div className="mx-auto flex w-[1000px] flex-col items-center gap-6 max-lg:w-full max-lg:px-4">
+          <h2 className="text-center text-[40px]/tight font-bold text-ink">
+            {title}
+          </h2>
+          <p className="text-center text-base font-light text-ink">{subtitle}</p>
+          <p className="w-[15%] text-center text-base font-bold text-ink">
+            {floorPlanInfo}
+          </p>
 
-          <div className={styles.info}>
-            <p>View Our Floor Plans Below</p>
-            <ArrowCircle />
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-center text-base font-light text-ink">
+              View Our Floor Plans Below
+            </p>
+            <ArrowCircle className="size-6 cursor-pointer text-ink" />
           </div>
         </div>
       </section>
 
-      <section className={`${styles.eventFloor} section`} id="floorPlan">
-        <div className={`${styles.eventFloor__container} container`}>
-          <h2>
-            Kulture {`${params.slug === "kulture-event-hall-I" ? "I" : "II"}`}{" "}
-            Floor Plan
+      <section className="section-y" id="floorPlan">
+        <div className="site-container flex flex-col items-center gap-16">
+          <h2 className="text-center text-4xl/tight font-normal text-ink max-lg:text-[2rem]/tight">
+            Kulture {hallNumber} Floor Plan
           </h2>
           <Image src={imageUrl} alt="floor plan" width={1248} height={267} />
         </div>
       </section>
 
-      <section className={`${styles.eventVideo} section`}>
-        <div className={`${styles.eventVideo__container} container`}>
-          <h2 className={styles.title}>
-            Take A Virtual Tour Of Kulture Event Center{" "}
-            {params.slug === "kulture-event-hall-I" ? "I" : "II"}
+      <section className="section-y">
+        <div className="site-container flex flex-col gap-8">
+          <h2 className="text-center text-4xl/tight font-normal text-ink max-lg:text-[2rem]/tight">
+            Take A Virtual Tour Of Kulture Event Center {hallNumber}
           </h2>
 
-          {/* <div className={styles.video}>
+          {/* <div>
             <iframe
               width="1200"
               height="500"
@@ -119,8 +110,8 @@ const SingleEventHall = async ({ params }) => {
         </div>
       </section>
 
-      <section className={`${styles.eventGallery} section`}>
-        <div className={`${styles.eventGallery__container} container`}>
+      <section className="section-y">
+        <div className="site-container grid grid-cols-2 items-center gap-4 max-[768px]:grid-cols-1 max-[768px]:gap-2">
           {images.slice(0, 8).map((src, index) => (
             <Image
               key={index}
@@ -131,7 +122,7 @@ const SingleEventHall = async ({ params }) => {
             />
           ))}
 
-          <div className={styles.galleryColumn}>
+          <div className="col-span-2 grid grid-cols-3 items-center gap-4 max-[768px]:col-span-1 max-[768px]:grid-cols-2 max-[768px]:gap-2">
             {images.slice(8).map((src, index) => (
               <Image
                 key={index}
@@ -146,7 +137,7 @@ const SingleEventHall = async ({ params }) => {
       </section>
 
       <CTA
-        className={"cta__link_gallery"}
+        className="w-[146px]"
         title={"Book A Free Consultation With Us"}
         subText={
           "  Ready to get started on your next project? Book a free consultation with our experienced team today and take the first step towards achieving your goals. Don't wait, schedule your consultation now!"

@@ -1,10 +1,21 @@
 "use client";
 import React, { useState } from "react";
-import styles from "./Message.module.css";
 import Image from "next/image";
 import { Arrow2 } from "../../../public/svg";
+import Spinner from "@/components/spinner/Spinner";
 import { toast } from "react-toastify";
 import { submitWeb3Form } from "@/lib/submitWeb3Form";
+
+const inputBase =
+  "w-full rounded border px-5 py-4 text-base font-light text-ink-soft outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-muted focus:border-ink-soft focus:bg-white focus:shadow-[0_0_0_3px_rgba(33,29,29,0.08)]";
+const fieldWrapper = "flex w-full flex-col gap-2";
+const labelClass = "text-sm/[1.4] font-semibold text-ink-soft";
+const errorClass = "text-[0.8125rem]/[1.4] font-normal text-danger";
+
+const fieldClass = (hasError) =>
+  `${inputBase} appearance-none ${
+    hasError ? "border-danger bg-[#fff8f7]" : "border-transparent bg-field"
+  }`;
 
 const normalizePhone = (value) => value.replace(/\D/g, "");
 
@@ -96,36 +107,39 @@ const Message = ({ imgSrc }) => {
     }
   };
 
-  const fieldClass = (hasError) =>
-    `${styles.message__formInput}${hasError ? ` ${styles.message__formInput_error}` : ""}`;
-
   return (
-    <section className={`${styles.message} section`}>
-      <div className={`${styles.message__container} container`}>
-        <div className={styles.message__content}>
-          <p className={styles.message__content_desc}>
+    <section className="flex items-center justify-center bg-[url('/images/bg.png')] bg-cover bg-center bg-no-repeat py-16 max-sm:py-10">
+      <div className="mx-auto grid w-full max-w-[1300px] grid-cols-[minmax(280px,1fr)_minmax(320px,1.2fr)] items-stretch gap-8 max-[993px]:grid-cols-1">
+        <div className="flex min-h-full flex-col items-center gap-8 rounded bg-paper px-10 py-12 text-center shadow-[0_12px_40px_rgba(33,29,29,0.06)] max-[993px]:min-h-auto max-[993px]:px-6 max-[993px]:py-10">
+          <p className="text-sm/normal font-normal tracking-[0.12em] text-ink-soft uppercase">
             INQUIRIES &amp; GENERAL MESSAGES
           </p>
 
-          <h2 className={styles.message__content_title}>
+          <h2 className="text-[clamp(1.75rem,3vw,2.25rem)]/tight font-normal text-ink-soft">
             Message Us Here and We Will Get Back to You Shortly
           </h2>
 
-          <Arrow2 />
-          <div className={styles.message__contentImg}>
-            <Image src={imgSrc} alt="Event venue interior" width={600} height={400} />
+          <Arrow2 className="w-12 max-[993px]:rotate-90" />
+          <div className="mt-auto w-full max-[993px]:order-first max-[993px]:mt-0">
+            <Image
+              src={imgSrc}
+              alt="Event venue interior"
+              width={600}
+              height={400}
+              className="h-auto w-full rounded-xs"
+            />
           </div>
         </div>
 
-        <div className={styles.message__form}>
+        <div className="flex min-h-full flex-col rounded bg-paper px-8 py-10 shadow-[0_12px_40px_rgba(33,29,29,0.06)] max-sm:px-5 max-sm:py-8">
           <form
             onSubmit={handleSubmit}
-            className={styles.message__formContainer}
+            className="flex h-full w-full flex-col gap-6"
             noValidate
           >
-            <div className={styles.message__formGrid}>
-              <div className={styles.message__formField}>
-                <label htmlFor="fullName" className={styles.message__formLabel}>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-5 max-sm:grid-cols-1">
+              <div className={fieldWrapper}>
+                <label htmlFor="fullName" className={labelClass}>
                   Full Name
                 </label>
                 <input
@@ -137,12 +151,12 @@ const Message = ({ imgSrc }) => {
                   autoComplete="name"
                 />
                 {errors.fullName && (
-                  <span className={styles.error}>{errors.fullName}</span>
+                  <span className={errorClass}>{errors.fullName}</span>
                 )}
               </div>
 
-              <div className={styles.message__formField}>
-                <label htmlFor="email" className={styles.message__formLabel}>
+              <div className={fieldWrapper}>
+                <label htmlFor="email" className={labelClass}>
                   Email Address
                 </label>
                 <input
@@ -154,12 +168,12 @@ const Message = ({ imgSrc }) => {
                   autoComplete="email"
                 />
                 {errors.email && (
-                  <span className={styles.error}>{errors.email}</span>
+                  <span className={errorClass}>{errors.email}</span>
                 )}
               </div>
 
-              <div className={styles.message__formField}>
-                <label htmlFor="phoneNumber" className={styles.message__formLabel}>
+              <div className={fieldWrapper}>
+                <label htmlFor="phoneNumber" className={labelClass}>
                   Phone Number
                 </label>
                 <input
@@ -171,12 +185,12 @@ const Message = ({ imgSrc }) => {
                   autoComplete="tel"
                 />
                 {errors.phoneNumber && (
-                  <span className={styles.error}>{errors.phoneNumber}</span>
+                  <span className={errorClass}>{errors.phoneNumber}</span>
                 )}
               </div>
 
-              <div className={styles.message__formField}>
-                <label htmlFor="date" className={styles.message__formLabel}>
+              <div className={fieldWrapper}>
+                <label htmlFor="date" className={labelClass}>
                   Date of Event
                 </label>
                 <input
@@ -184,21 +198,21 @@ const Message = ({ imgSrc }) => {
                   id="date"
                   name="date"
                   min={today}
-                  className={fieldClass(errors.date)}
+                  className={`${fieldClass(errors.date)} cursor-pointer`}
                 />
                 {errors.date && (
-                  <span className={styles.error}>{errors.date}</span>
+                  <span className={errorClass}>{errors.date}</span>
                 )}
               </div>
 
-              <div className={styles.message__formField}>
-                <label htmlFor="venue" className={styles.message__formLabel}>
+              <div className={fieldWrapper}>
+                <label htmlFor="venue" className={labelClass}>
                   Venue
                 </label>
                 <select
                   id="venue"
                   name="venue"
-                  className={fieldClass(errors.venue)}
+                  className={`${fieldClass(errors.venue)} cursor-pointer`}
                   defaultValue=""
                 >
                   <option value="" disabled>
@@ -208,12 +222,12 @@ const Message = ({ imgSrc }) => {
                   <option value="Kulture II">Kulture II</option>
                 </select>
                 {errors.venue && (
-                  <span className={styles.error}>{errors.venue}</span>
+                  <span className={errorClass}>{errors.venue}</span>
                 )}
               </div>
 
-              <div className={styles.message__formField}>
-                <label htmlFor="hearAboutUs" className={styles.message__formLabel}>
+              <div className={fieldWrapper}>
+                <label htmlFor="hearAboutUs" className={labelClass}>
                   How Did You Hear About Us?
                 </label>
                 <input
@@ -224,33 +238,33 @@ const Message = ({ imgSrc }) => {
                   placeholder="Social media, friend, search, etc."
                 />
                 {errors.hearAboutUs && (
-                  <span className={styles.error}>{errors.hearAboutUs}</span>
+                  <span className={errorClass}>{errors.hearAboutUs}</span>
                 )}
               </div>
             </div>
 
-            <div className={styles.message__formField}>
-              <label htmlFor="message" className={styles.message__formLabel}>
+            <div className={fieldWrapper}>
+              <label htmlFor="message" className={labelClass}>
                 Your Message
               </label>
               <textarea
                 name="message"
                 id="message"
-                className={styles.message__formTextarea}
+                className={`${inputBase} min-h-[140px] resize-y border-transparent bg-field`}
                 placeholder="Tell us about your event, guest count, or any questions"
                 rows={5}
               />
             </div>
 
-            <div className={styles.message__formActions}>
+            <div className="mt-auto flex justify-end pt-2 max-sm:justify-stretch">
               <button
                 type="submit"
-                className={styles.message__formBtn}
+                className="inline-flex min-w-40 cursor-pointer items-center justify-center gap-2 rounded border border-ink-soft bg-ink-soft px-8 py-4 text-base/[normal] font-normal tracking-[0.02em] text-paper transition duration-200 enabled:hover:bg-transparent enabled:hover:text-ink-soft enabled:active:translate-y-px disabled:cursor-not-allowed disabled:border-subtle disabled:bg-subtle max-sm:w-full"
                 disabled={loading}
               >
                 {loading ? (
-                  <span className={styles.message__formBtnInner}>
-                    <span className="spinner" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2">
+                    <Spinner />
                     Submitting...
                   </span>
                 ) : (

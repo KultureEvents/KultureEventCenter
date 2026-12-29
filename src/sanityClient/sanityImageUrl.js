@@ -1,7 +1,7 @@
-import ImageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
 import { client } from "./sanity";
 
-const builder = ImageUrlBuilder(client);
+const builder = createImageUrlBuilder(client);
 
 export function urlForImage(source) {
   return builder?.image(source).auto("format").fit("max");

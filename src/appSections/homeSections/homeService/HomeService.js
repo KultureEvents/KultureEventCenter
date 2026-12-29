@@ -1,14 +1,14 @@
 import React from "react";
-import styles from "./HomeService.module.css";
 import { urlForImage } from "@/sanityClient/sanityImageUrl";
 
 const HomeService = ({ title, homeServiceData }) => {
- 
   return (
-    <section className={`${styles.homeService} section`}>
-      <div className={`${styles.homeService__container} container flex`}>
-        <h2 className={styles.homeService__container_title}>{title}</h2>
-        <div className={styles.homeService__contents}>
+    <section className="section-y">
+      <div className="site-container flex flex-col items-center justify-center gap-12">
+        <h2 className="text-center text-4xl/tight font-normal text-ink">
+          {title}
+        </h2>
+        <div className="flex snap-x snap-mandatory [scrollbar-width:none] items-center gap-4 self-stretch overflow-x-scroll">
           {homeServiceData.map((item, index) => (
             <ServiceItem key={index} {...item} />
           ))}
@@ -18,20 +18,21 @@ const HomeService = ({ title, homeServiceData }) => {
   );
 };
 
-const ServiceItem = ({ title, description, itemClass, image }) => {
+const ServiceItem = ({ title, description, image }) => {
   const imageUrl = image ? urlForImage(image).url() : null;
 
-  const backgroundImageStyle = {
-    backgroundImage: imageUrl ? `url(${imageUrl})` : "none",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  };
-
   return (
-    <div className={`${styles[itemClass]}`} style={backgroundImageStyle}>
-      <div className={styles.item_text}>
-        <h3>{title}</h3>
-        <p>{description}</p>
+    <div
+      className="relative h-[650px] w-[400px] shrink-0 snap-center bg-cover bg-center bg-no-repeat max-md:h-[348px] max-md:w-[267px]"
+      style={{ backgroundImage: imageUrl ? `url(${imageUrl})` : "none" }}
+    >
+      <div className="absolute right-[30px] bottom-14 flex w-[339px] flex-col items-start gap-[17px] p-4 max-md:right-0 max-md:bottom-4 max-md:w-full">
+        <h3 className="text-[2rem]/tight font-normal text-white max-md:text-2xl/tight">
+          {title}
+        </h3>
+        <p className="text-base font-light text-white max-md:text-sm/normal">
+          {description}
+        </p>
       </div>
     </div>
   );

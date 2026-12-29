@@ -1,7 +1,7 @@
 const loading = () => {
   return (
-    <div className="flex justify-center items-center mt-6">
-      <span className="  loading loading-bars loading-md">loading...</span>
+    <div className="mt-6 flex items-center justify-center">
+      <span className="flex h-[60vh] items-center justify-center">loading...</span>
     </div>
   );
 };

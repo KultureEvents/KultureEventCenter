@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import styles from "./HomeIntro.module.css"; // Import CSS module
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,9 +15,9 @@ const HomeIntro = ({ homeIntroImages }) => {
   };
 
   return (
-    <section className={`${styles.homeIntro} section`}>
-      <div className={`${styles.homeIntro__container} container`}>
-        <div className={styles.homeIntro__contentImg}>
+    <section className="section-y bg-cream">
+      <div className="site-container flex items-center justify-center gap-10 max-md:flex-col max-md:gap-8">
+        <div className="max-md:hidden">
           <Image
             src={homeIntroImages[0]}
             alt="home intro 1"
@@ -27,16 +26,16 @@ const HomeIntro = ({ homeIntroImages }) => {
           />
         </div>
 
-        <div className={styles.homeIntro__contentText}>
-          <p className={styles.homeIntro__contentTextSubtitle}>
+        <div className="flex w-[536px] flex-col items-center gap-8 text-center max-md:w-full">
+          <p className="text-sm/normal font-light tracking-[2px] text-ink uppercase">
             Welcome to Kulture Event Center
           </p>
 
-          <h3 className={styles.homeIntro__contentTextTitle}>
+          <h3 className="text-[40px]/tight font-normal text-ink">
             Unforgettable Events at - Atlanta's Premier Venue
           </h3>
 
-          <p className={styles.homeIntro__contentTextDesc}>
+          <p className="text-base font-light text-ink">
             Kulture Event Center is metro Atlanta‘s premier event venue, we have
             developed a well-earned reputation for outstanding event planning
             expertise, impeccable service, and warm hospitality. We are
@@ -44,24 +43,24 @@ const HomeIntro = ({ homeIntroImages }) => {
             and memorable experiences.
           </p>
 
-          <div className={styles.homeIntro__contentTextButton}>
+          <div className="flex items-center gap-10 max-md:gap-8">
             <button
               type="button"
-              className={`${styles.button} ${styles.buttonSecondary}`}
+              className="flex w-[166px] items-center justify-center border p-4 text-sm/normal font-light max-md:w-[149px] cursor-pointer border-ink bg-ink text-white transition-colors duration-500 hover:border-charcoal hover:bg-transparent hover:text-ink"
               onClick={scrollToSection}
             >
               View Our Packages
             </button>
             <Link
               href="/venues"
-              className={`${styles.link} ${styles.buttonPrimary}`}
+              className="flex w-[166px] items-center justify-center border p-4 text-sm/normal font-light max-md:w-[149px] border-ink-soft text-ink"
             >
-              <span>View Our Venues</span>
+              View Our Venues
             </Link>
           </div>
         </div>
 
-        <div className={styles.homeIntro__contentImg}>
+        <div className="max-md:hidden">
           <Image
             src={homeIntroImages[1]}
             alt="home intro 1"

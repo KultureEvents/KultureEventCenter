@@ -1,4 +1,4 @@
-import { createClient } from "next-sanity";
+import { createClient } from "@sanity/client";
 
 const apiVersion = "2024-04-28";
 const dataset = "production";
