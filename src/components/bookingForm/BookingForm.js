@@ -1,10 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import styles from "./BookingForm.module.css";
 import Link from "next/link";
+import Spinner from "@/components/spinner/Spinner";
 import { toast } from "react-toastify";
 import { submitWeb3Form } from "@/lib/submitWeb3Form";
+
+const fieldClass =
+  "flex w-full flex-[1_0_0%] gap-2.5 rounded border border-transparent bg-field p-4 text-base/[normal] outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:font-light placeholder:text-muted focus:border-ink-soft focus:bg-white focus:shadow-[0_0_0_3px_rgba(33,29,29,0.08)]";
+const inputClass = `${fieldClass} font-normal`;
+const selectClass = `${fieldClass} font-light text-muted`;
+const textareaClass = `${fieldClass} resize-none font-normal`;
 
 const BookingForm = ({
   selectedHall,
@@ -135,68 +141,70 @@ const BookingForm = ({
   };
 
   return (
-    <div className={styles.contents__form}>
-      <form className={styles.form__wrapper} onSubmit={handleSubmit}>
-        <h3>Contact information</h3>
+    <div className="flex flex-[1_0_0%] flex-col gap-8 bg-white p-8 max-md:p-4">
+      <form className="flex flex-col justify-center gap-6" onSubmit={handleSubmit}>
+        <h3 className="mb-1 text-2xl/normal font-normal text-ink-soft">
+          Contact information
+        </h3>
 
-        <div className={styles.form_group}>
-          <div className={styles.formPair}>
+        <div className="flex items-center gap-6 self-stretch max-md:flex-col">
+          <div className="flex w-full flex-col gap-2.5">
             <input
               type="text"
               id="firstName"
               name="firstName"
-              className={styles.form_input}
+              className={inputClass}
               placeholder="First Name"
               value={formData.firstName}
               onChange={handleInputChange}
             />
             {errors.firstName && (
-              <p className={styles.error}>{errors.firstName}</p>
+              <p className="text-sm/normal font-normal text-[red]">{errors.firstName}</p>
             )}
           </div>
 
-          <div className={styles.formPair}>
+          <div className="flex w-full flex-col gap-2.5">
             <input
               type="text"
               id="lastName"
               name="lastName"
-              className={styles.form_input}
+              className={inputClass}
               placeholder="Last Name"
               value={formData.lastName}
               onChange={handleInputChange}
             />
             {errors.lastName && (
-              <p className={styles.error}>{errors.lastName}</p>
+              <p className="text-sm/normal font-normal text-[red]">{errors.lastName}</p>
             )}
           </div>
         </div>
 
-        <div className={styles.form_group}>
-          <div className={styles.formPair}>
+        <div className="flex items-center gap-6 self-stretch max-md:flex-col">
+          <div className="flex w-full flex-col gap-2.5">
             <input
               type="email"
               id="email"
               name="email"
-              className={styles.form_input}
+              className={inputClass}
               placeholder="Email Address"
               value={formData.email}
               onChange={handleInputChange}
             />
-            {errors.email && <p className={styles.error}>{errors.email}</p>}
+            {errors.email && <p className="text-sm/normal font-normal text-[red]">{errors.email}</p>}
           </div>
 
-          <div className={styles.formPair}>
+          <div className="flex w-full flex-col gap-2.5">
             <input
               type="tel"
               id="phoneNumber"
               name="phoneNumber"
-              className={styles.form_input}
+              className={inputClass}
               placeholder="Phone Number"
               value={formData.phoneNumber}
               onChange={handleInputChange}
             />
             {errors.phoneNumber && (
-              <p className={styles.error}>{errors.phoneNumber}</p>
+              <p className="text-sm/normal font-normal text-[red]">{errors.phoneNumber}</p>
             )}
           </div>
         </div>
@@ -205,23 +213,23 @@ const BookingForm = ({
           type="text"
           id="eventName"
           name="eventName"
-          className={styles.form_input}
+          className={inputClass}
           placeholder="Event Name"
           value={formData.eventName}
           onChange={handleInputChange}
           required
         />
 
-        <div className={styles.form_group}>
-          <div className={styles.form_pair}>
-            <label htmlFor="date" className={styles.form_label}>
+        <div className="flex items-center gap-6 self-stretch max-md:flex-col">
+          <div className="flex w-full flex-col gap-2">
+            <label htmlFor="date" className="text-sm/[1.4] font-semibold text-ink-soft">
               Desired Date
             </label>
             <input
               type="date"
               id="date"
               name="date"
-              className={styles.form_input}
+              className={inputClass}
               placeholder="Desired Date"
               value={formData.date}
               onChange={handleInputChange}
@@ -229,14 +237,14 @@ const BookingForm = ({
             />
           </div>
 
-          <div className={styles.form_pair}>
-            <label htmlFor="eventTime" className={styles.form_label}>
+          <div className="flex w-full flex-col gap-2">
+            <label htmlFor="eventTime" className="text-sm/[1.4] font-semibold text-ink-soft">
               Time Period
             </label>
             <select
               id="eventTime"
               name="eventTime"
-              className={styles.form_select}
+              className={selectClass}
               value={formData.eventTime}
               onChange={handleInputChange}
               required
@@ -256,7 +264,7 @@ const BookingForm = ({
           type="number"
           id="estimatedGroupSize"
           name="estimatedGroupSize"
-          className={styles.form_input}
+          className={inputClass}
           placeholder="Estimated Group Size"
           value={formData.estimatedGroupSize}
           onChange={handleInputChange}
@@ -266,7 +274,7 @@ const BookingForm = ({
         <select
           id="Alcohol"
           name="Alcohol"
-          className={styles.form_select}
+          className={selectClass}
           value={formData.Alcohol}
           onChange={handleInputChange}
           required
@@ -279,7 +287,7 @@ const BookingForm = ({
         <select
           id="scheduleTour"
           name="scheduleTour"
-          className={styles.form_select}
+          className={selectClass}
           value={formData.scheduleTour}
           onChange={handleInputChange}
           required
@@ -292,7 +300,7 @@ const BookingForm = ({
         <select
           id="phoneBooth"
           name="phoneBooth"
-          className={styles.form_select}
+          className={selectClass}
           value={formData.phoneBooth}
           onChange={handleInputChange}
           required
@@ -305,54 +313,58 @@ const BookingForm = ({
         <textarea
           name="message"
           id="message"
-          className={styles.form_textarea}
+          className={textareaClass}
           placeholder="Type Your Message"
           value={formData.message}
           onChange={handleInputChange}
           rows={5}
         ></textarea>
 
-        <div className={styles.form_agreement}>
-          <div className={styles.formPair}>
-            <div
-              className="flex"
-              style={{ alignSelf: "flex-start", gap: "16px" }}
-            >
+        <div className="flex items-center gap-4 self-stretch">
+          <div className="flex w-full flex-col gap-2.5">
+            <div className="flex items-center justify-center gap-4 self-start">
               <input
                 type="checkbox"
                 id="agreement"
                 name="agreement"
-                className="inp-cbx"
                 checked={formData.agreement}
                 onChange={handleInputChange}
               />
-              <p>
-                I agree to the <Link href="/">terms and conditions</Link>
+              <p className="text-base font-semibold text-subtle">
+                I agree to the{" "}
+                <Link href="/" className="text-[#64a8cf] underline">
+                  terms and conditions
+                </Link>
               </p>
             </div>
 
             {errors.agreement && (
-              <p className={styles.error}>{errors.agreement}</p>
+              <p className="text-sm/normal font-normal text-[red]">{errors.agreement}</p>
             )}
           </div>
         </div>
 
-        <div className={styles.form_news}>
+        <div className="flex items-center gap-4 self-stretch">
           <input
             type="checkbox"
             id="news"
             name="news"
-            className="inp-cbx"
             checked={formData.news}
             onChange={handleInputChange}
           />
-          <p>Be the first to know about our exclusive discounts.</p>
+          <p className="text-base font-semibold text-subtle">
+            Be the first to know about our exclusive discounts.
+          </p>
         </div>
 
-        <button type="submit" className={styles.form_btn} disabled={loading}>
+        <button
+          type="submit"
+          className="flex min-w-[200px] cursor-pointer items-center justify-center gap-2.5 self-end rounded border border-ink bg-ink px-8 py-4 text-base font-normal text-white transition-colors duration-200 enabled:hover:bg-transparent enabled:hover:text-ink disabled:cursor-not-allowed disabled:bg-[#ccc] disabled:text-[#666]"
+          disabled={loading}
+        >
           {loading ? (
-            <div className="flex">
-              <p className="spinner"></p>
+            <div className="flex items-center justify-center">
+              <Spinner />
               <span>Sending...</span>
             </div>
           ) : (

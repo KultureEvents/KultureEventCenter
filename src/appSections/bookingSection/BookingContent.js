@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import styles from "./BookingContent.module.css";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { bookingDetails } from "@/data/data";
@@ -12,6 +11,8 @@ import {
   Carpet1,
   Carpet2,
 } from "../../../public/images";
+
+const addonImageClass = "size-full max-md:h-[146px] max-md:w-[150px]";
 
 const BookingContent = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,31 +61,25 @@ const BookingContent = () => {
   }
 
   return (
-    <section className={`${styles.booking} section`}>
-      <div className={`${styles.booking__container} container`}>
-        <h2 className={styles.booking__title}>Complete Your Booking</h2>
+    <section className="section-y bg-cream">
+      <div className="site-container flex flex-col gap-16">
+        <h2 className="text-center text-[40px]/tight font-semibold text-black max-md:text-[26px]/tight">
+          Complete Your Booking
+        </h2>
 
-        <div className={styles.booking__container_contents}>
-          <div className={styles.contents__package}>
-            <div className={styles.package__title_wrapper}>
-              <h3 className={styles.package__title}>
+        <div className="grid grid-cols-[1.5fr_3fr] items-start justify-center gap-8 max-md:grid-cols-1">
+          <div className="flex h-fit w-full flex-col gap-[18px] bg-white px-4 py-[30px] max-md:p-4">
+            <div className="flex items-end justify-between gap-2">
+              <h3 className="text-xl/tight font-bold max-md:text-lg/tight">
                 {selectedBookingDetails.name} Package for {selectedHall}
               </h3>
-              <p>
-                {/* Package Fee:
-                <br /> */}
-                <span className={styles.package__fee}>
-                  ${totalFee.toFixed(2)}
-                </span>
+              <p className="text-right text-xl/[23px] font-bold max-md:text-lg/[23px]">
+                ${totalFee.toFixed(2)}
               </p>
             </div>
 
             <div
-              className={
-                isChecked
-                  ? styles.package__image_wrapper
-                  : styles.package__image_wrapper_full
-              }
+              className={`items-center gap-[18px] ${isChecked ? "grid" : "flex"}`}
             >
               {selectedAddons.length === 0
                 ? selectedBookingDetails.images.map((image, index) => (
@@ -102,19 +97,21 @@ const BookingContent = () => {
                         return (
                           <div
                             key={`addon-${index}`}
-                            className={styles.addonImage}
+                            className="flex items-center justify-between"
                           >
                             <Image
                               src={Bus1}
                               alt="Sprinter Van"
                               width={171}
                               height={146}
+                              className={addonImageClass}
                             />
                             <Image
                               src={Bus2}
                               alt="Sprinter Van"
                               width={171}
                               height={146}
+                              className={addonImageClass}
                             />
                           </div>
                         );
@@ -122,19 +119,21 @@ const BookingContent = () => {
                         return (
                           <div
                             key={`addon-${index}`}
-                            className={styles.addonImage}
+                            className="flex items-center justify-between"
                           >
                             <Image
                               src={Chair1}
                               alt="Throne Chair"
                               width={171}
                               height={146}
+                              className={addonImageClass}
                             />
                             <Image
                               src={Chair2}
                               alt="Throne Chair"
                               width={171}
                               height={146}
+                              className={addonImageClass}
                             />
                           </div>
                         );
@@ -142,19 +141,21 @@ const BookingContent = () => {
                         return (
                           <div
                             key={`addon-${index}`}
-                            className={styles.addonImage}
+                            className="flex items-center justify-between"
                           >
                             <Image
                               src={Carpet1}
                               alt="Red Carpet"
                               width={171}
                               height={146}
+                              className={addonImageClass}
                             />
                             <Image
                               src={Carpet2}
                               alt="Red Carpet"
                               width={171}
                               height={146}
+                              className={addonImageClass}
                             />
                           </div>
                         );
@@ -164,29 +165,38 @@ const BookingContent = () => {
                   })}
             </div>
 
-            <div className={styles.package__addon_wrapper}>
+            <div className="flex items-center justify-between gap-[18px]">
               <p
                 onClick={() => setIsOpen((prev) => !prev)}
-                className={styles.package__customize}
+                className="cursor-pointer border-b border-[#aaa] text-base font-bold"
               >
                 {isOpen ? "Proceed to booking" : " Customize your package"}
               </p>
-              <button type="button" onClick={() => setIsOpen((prev) => !prev)}>
+              <button
+                type="button"
+                onClick={() => setIsOpen((prev) => !prev)}
+                className="flex h-14 w-[125px] cursor-pointer items-center justify-center border border-ink px-2 py-4 text-[13.333px]/[normal] font-normal"
+              >
                 Select Add-Ons
               </button>
             </div>
 
             {isOpen && (
-              <ul className={styles.package__addon_details}>
+              <ul className="flex flex-col gap-[18px]">
                 {selectedBookingDetails.addOn.map((detail, index) => (
-                  <li key={index}>
-                    <div className={styles.text}>
+                  <li
+                    key={index}
+                    className="flex items-center justify-between gap-2"
+                  >
+                    <div className="flex items-center justify-center gap-2">
                       {detail.star}
-                      <p>{detail.text}</p>
+                      <p className="text-base font-normal">{detail.text}</p>
                     </div>
 
-                    <div className={styles.fees}>
-                      <p>{detail.fee}</p>
+                    <div className="flex items-center justify-center gap-2">
+                      <p className="text-right text-base font-bold">
+                        {detail.fee}
+                      </p>
                       <input
                         type="checkbox"
                         onChange={() =>

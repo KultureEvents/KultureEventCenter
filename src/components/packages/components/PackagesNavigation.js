@@ -1,7 +1,6 @@
 // PackageNavigation.js
 import React from "react";
 import Link from "next/link";
-import styles from "../Packages.module.css";
 import { Arrow1, Arrow2 } from "../../../../public/svg";
 
 const PackageNavigation = ({
@@ -17,19 +16,21 @@ const PackageNavigation = ({
           pathname: "/bookings",
           query: { hall: activeHall, package: currentPackage },
         }}
-        className={styles.packages__bottom_link}
+        className="flex w-[146px] items-center justify-center bg-ink p-4 text-center text-sm/normal font-light text-cream"
       >
-        <span>Book Now</span>
+        Book Now
       </Link>
-      <div className={styles.packages__bottom_nav}>
+      <div className="flex items-center gap-2">
         {/* Previous button */}
         {currentPackage !== "Silver" && (
           <button
             onClick={handlePrevPackage}
-            className={`${styles.packages__bottom_button} ${styles.packages__bottom_prev}`}
+            className="flex cursor-pointer items-center gap-2"
           >
-            <Arrow1 />
-            <span>Prev</span>
+            <Arrow1 className="size-[13.333px]" />
+            <span className="text-base font-semibold text-ink underline max-md:text-sm/normal max-md:font-normal">
+              Prev
+            </span>
           </button>
         )}
 
@@ -37,10 +38,12 @@ const PackageNavigation = ({
         {currentPackage !== "Wedding" && (
           <button
             onClick={handleNextPackage}
-            className={`${styles.packages__bottom_button} ${styles.packages__bottom_next}`}
+            className="flex cursor-pointer items-center gap-2"
           >
-            <span>Next</span>
-            <Arrow2 />
+            <span className="text-base font-semibold text-ink underline max-md:text-sm/normal max-md:font-normal">
+              Next
+            </span>
+            <Arrow2 className="size-[13.333px]" />
           </button>
         )}
       </div>

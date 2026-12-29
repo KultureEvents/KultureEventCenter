@@ -31,7 +31,7 @@ const GalleryPage = async () => {
       <Gallery galleryImages={galleryImages} />
       <Packages />
       <CTA
-        className={"cta__link_gallery"}
+        className="w-[146px]"
         title={"Book A Free Consultation With Us"}
         subText={
           "  Ready to get started on your next project? Book a free consultation with our experienced team today and take the first step towards achieving your goals. Don't wait, schedule your consultation now!"

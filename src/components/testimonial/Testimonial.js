@@ -1,6 +1,5 @@
 "use client";
 import React, { useState } from "react";
-import styles from "./Testimonial.module.css";
 import { Quote, Arrow1, Arrow2 } from "../../../public/svg";
 
 const testimonials = [
@@ -50,20 +49,22 @@ const Testimonial = () => {
   const currentTestimonial = testimonials[currentTestimonialIndex];
 
   return (
-    <section className={`${styles.testimonial} section`}>
-      <div className={`${styles.testimonial__container} container`}>
-        <div className={styles.testimonial__content}>
-          <Quote />
-          <p className={styles.testimonial__contentDesc}>
+    <section className="section-y max-md:bg-cream">
+      <div className="site-container flex max-w-[800px] flex-col items-center gap-14 max-md:rounded-[5px] max-md:bg-white max-md:p-4">
+        <div className="flex flex-col items-center gap-6">
+          <Quote className="h-[46px] w-[54px]" />
+          <p className="text-center font-serif text-4xl/tight font-normal text-ink max-md:text-lg/tight">
             {currentTestimonial.quote}
           </p>
         </div>
 
-        <h3>{currentTestimonial.name}</h3>
+        <h3 className="text-center text-xl/normal font-light text-ink uppercase max-md:text-base/normal">
+          {currentTestimonial.name}
+        </h3>
 
-        <div className={styles.testimonial__navigation}>
-          <Arrow1 onClick={prevTestimonial} />
-          <Arrow2 onClick={nextTestimonial} />
+        <div className="flex w-max cursor-pointer items-center justify-center gap-8">
+          <Arrow1 className="w-12" onClick={prevTestimonial} />
+          <Arrow2 className="w-12" onClick={nextTestimonial} />
         </div>
       </div>
     </section>
